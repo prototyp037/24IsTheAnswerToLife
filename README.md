@@ -1,33 +1,44 @@
-# Math Notes — Single-Worksheet Website
+# Math Notes — Latest Worksheet
 
-**Website:** https://prototyp037.github.io/24IsTheAnswerToLife/
+**Live website:** https://prototyp037.github.io/24IsTheAnswerToLife/
 
-This is a single-page, dark-themed GitHub Pages site. It always displays solutions to **only the most recently uploaded worksheet**.
+This is a static, **dark-themed**, narrow-screen-friendly site with all problems from the **latest uploaded worksheet only**, in a single vertical column. Equations are rendered with MathJax 4.
 
-## Current state
+## Current worksheet: vector calculus
 
-The website is intentionally **empty** and displays "Ready for the next worksheet". Previous questions and solutions have been removed from the current site (though older versions may still exist in public Git history).
+The current uploaded sheet includes three questions:
 
-## Rules for the next update
+1. **Name the theorems**
+   - Fundamental theorem for 3D regions → **Divergence Theorem** (Gauss's Theorem).
+   - Flux of curl equals boundary circulation → **Stokes' Theorem**.
+2. **Downward flux** through \(z=x^2+2y^2\) with \(0\le x\le 2,\ 0\le y\le 1\), for the field \(\mathbf G=(x,y,-z)\): **\(12\)**.
+3. **Zero circulation** of \(\mathbf F=(x^2-yz,\ y^2-xz,\ z^2-xy)\) around a closed path. The field is conservative with potential
 
-1. Completely **replace** the current page contents for each new photo. Do **not** retain or append earlier worksheets.
-2. Write the full questions, answers, and step-by-step solutions from the new sheet only.
-3. Place **every problem in a single vertical flow**, with successive HTML section elements using the class "question" in [index.html](index.html). Do not use tabs or carousels.
-4. Keep the current **dark theme** and mobile-friendly layout for narrow rectangular screens.
-5. Avoid horizontal scrolling. Use MathJax v4's **automatic equation line breaking** (with output.displayOverflow set to linebreak), and manually split exceptionally wide matrices, tables, or aligned expressions into smaller steps if necessary. The goal is vertical scrolling only.
-6. Push changes to the existing main branch so the **same link** always displays the newest worksheet.
-7. Do not publish names, student IDs, or other personal data visible in uploaded photos.
+   $$
+   f(x,y,z)=\frac{x^3+y^3+z^3}{3}-xyz,
+   $$
 
-## Technology
+   so the closed-curve integral is **\(0\)**.
 
-- Static HTML + CSS with no build process, in [index.html](index.html)
-- Dark, responsive stylesheet
-- MathJax 4 (tex-chtml.js) for LaTeX, with automatic line breaking configured
-- GitHub Pages via main / (root), using [.nojekyll](.nojekyll)
-- HTTPS website: https://prototyp037.github.io/24IsTheAnswerToLife/
+The photograph cuts off part of the parametric curve in Question 3. The proof uses the fact that the curve is closed, not any missing parametrization.
 
-### Hosting
+## Website update policy
 
-If the site is not yet published, enable GitHub Pages in [Settings → Pages](https://github.com/prototyp037/24IsTheAnswerToLife/settings/pages), select **Deploy from a branch**, main, and /(root).
+When the next worksheet photo arrives:
 
-Because the repository is public, previous versions can remain visible in commit history even after the current page has been overwritten.
+- **Replace the existing worksheet entirely** rather than appending or keeping older questions.
+- Put every problem and its worked solution in its own vertically stacked HTML section.
+- Keep the **same URL** and the dark theme.
+- There should be **no horizontal page scrolling**. MathJax 4 is configured for automatic equation line breaking. Break very wide formulas into shorter individual displays where necessary instead of forcing the page to scroll sideways.
+- Keep the content usable on small rectangular screens. Avoid tabs, wide grids, and carousels.
+- Do not publish names, IDs, or any other personal data from images.
+
+## Source and hosting
+
+- [index.html](index.html): complete single-page site
+- [.nojekyll](.nojekyll): disables Jekyll
+- Hosting: GitHub Pages, main branch, repository root
+- Math rendering: MathJax 4 tex-chtml.js
+- [GitHub Pages settings](https://github.com/prototyp037/24IsTheAnswerToLife/settings/pages)
+
+The repository is public, so old worksheets may still be visible in previous commits even though they no longer appear on the current website.
