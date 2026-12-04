@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#090d17">
-  <meta name="description" content="A single dark-themed math worksheet viewer. The latest sheet replaces the previous one.">
-  <title>Math Notes — Next Worksheet</title>
+  <meta name="description" content="Vector calculus worksheet solutions: divergence theorem, Stokes theorem, downward flux, and conservative vector fields.">
+  <title>Math Notes — Vector Calculus Worksheet</title>
   <style>
     :root {
       color-scheme: dark;
@@ -61,6 +61,7 @@
       padding:12px 14px; margin:12px 0; border-left:3px solid var(--accent);
       border-radius:8px; background:var(--accent-soft); font-weight:700;
     }
+    .subtle { color:var(--muted); font-size:.91rem; }
     .placeholder {
       min-height:245px; display:flex; flex-direction:column; align-items:flex-start;
       justify-content:center;
@@ -108,7 +109,7 @@
     <header>
       <p class="eyebrow">Worksheet solutions</p>
       <h1>Math Notes</h1>
-      <p class="subtitle">The latest sheet, fully worked out. One page. Vertical scrolling only.</p>
+      <p class="subtitle">Current sheet · Three worked problems · Scroll down for all solutions</p>
     </header>
 
     <main id="worksheet" class="worksheet" aria-label="Current worksheet">
@@ -121,10 +122,205 @@
         For very wide constructs (especially matrices and aligned systems), explicitly
         break calculations into multiple short displayed equations and avoid wide tables.
       -->
-      <section class="question placeholder" aria-label="Waiting for the next worksheet">
-        <div class="placeholder-mark" aria-hidden="true">∑</div>
-        <h2>Ready for the next worksheet</h2>
-        <p>The previous solutions have been cleared. The next uploaded sheet will replace this page with its questions, answers, and full step-by-step workings.</p>
+      
+      <section class="question" aria-labelledby="q1-title">
+        <p class="eyebrow">Question 1 · Name the theorem</p>
+        <h2 id="q1-title">Match the descriptions to their theorems</h2>
+        <h3>(a) Fundamental theorem of calculus for 3D regions</h3>
+        <div class="answer">Divergence Theorem (Gauss's Theorem)</div>
+        <p>This relates the <strong>total outward flux across a closed boundary</strong> to the divergence inside its three-dimensional region.</p>
+        <div class="math">
+          \[
+          \begin{aligned}
+          \text{Outward flux}
+          &=\iiint_D \nabla\!\cdot\!\mathbf F\,dV,\\
+          &=\iint_{\partial D}\mathbf F\cdot\mathbf n\,dS.
+          \end{aligned}
+          \]
+        </div>
+        <h3>(b) Flux of curl is boundary circulation</h3>
+        <div class="answer">Stokes' Theorem</div>
+        <p>This converts the <strong>circulation around the boundary curve</strong> into the flux of curl through the oriented surface.</p>
+        <div class="math">
+          \[
+          \oint_{\partial S}\mathbf F\cdot d\mathbf r
+          \]
+          \[
+          =\iint_S(\nabla\times\mathbf F)
+          \cdot\mathbf n\,dS.
+          \]
+        </div>
+        <p class="subtle">The orientation of the boundary curve and surface normal must be consistent with the right-hand rule.</p>
+      </section>
+
+      <section class="question" aria-labelledby="q2-title">
+        <p class="eyebrow">Question 2 · Flux integral</p>
+        <h2 id="q2-title">Downward flux through a paraboloid</h2>
+        <p>The surface \(S\) is the part of</p>
+        <div class="math">
+          \[
+          z=x^2+2y^2
+          \]
+        </div>
+        <p>with \(0\le x\le2\) and \(0\le y\le1\), oriented <strong>downward</strong>. Compute the flux of</p>
+        <div class="math">
+          \[
+          \mathbf G=(x,y,-z)
+          \]
+        </div>
+        <p>across \(S\).</p>
+        <div class="answer">Final answer: \(\boxed{\Phi=12}\)</div>
+        <h3>Step 1. Parametrize the surface</h3>
+        <p>Use \(x\) and \(y\) as parameters:</p>
+        <div class="math">
+          \[
+          \mathbf r(x,y)=(x,y,x^2+2y^2).
+          \]
+        </div>
+        <p>Its tangent vectors are</p>
+        <div class="math">
+          \[
+          \mathbf r_x=(1,0,2x)
+          \]
+          \[
+          \mathbf r_y=(0,1,4y).
+          \]
+        </div>
+        <h3>Step 2. Choose the downward normal</h3>
+        <p>The cross product \(\mathbf r_x\times\mathbf r_y\) points upward, so reverse its order:</p>
+        <div class="math">
+          \[
+          \mathbf r_y\times\mathbf r_x
+          =(2x,4y,-1).
+          \]
+        </div>
+        <p>The negative \(z\)-component confirms the downward orientation. This vector already includes the surface-area factor, so no extra magnitude is needed.</p>
+        <h3>Step 3. Evaluate the flux integrand</h3>
+        <p>Substitute \(z=x^2+2y^2\) into the field:</p>
+        <div class="math">
+          \[
+          \mathbf G(\mathbf r)
+          =(x,y,-x^2-2y^2).
+          \]
+        </div>
+        <p>Take the dot product with the downward-oriented area vector:</p>
+        <div class="math">
+          \[
+          \begin{aligned}
+          \mathbf G(\mathbf r)\cdot
+          (\mathbf r_y\times\mathbf r_x)
+          &=2x^2+4y^2\\
+          &\quad +x^2+2y^2\\
+          &=3x^2+6y^2.
+          \end{aligned}
+          \]
+        </div>
+        <h3>Step 4. Integrate over the rectangle</h3>
+        <div class="math">
+          \[
+          \Phi=\int_0^2\int_0^1
+          (3x^2+6y^2)\,dy\,dx.
+          \]
+        </div>
+        <div class="math">
+          \[
+          =\int_0^2(3x^2+2)\,dx
+          \]
+          \[
+          =\left[x^3+2x\right]_0^2
+          \]
+          \[
+          \boxed{\Phi=8+4=12}.
+          \]
+        </div>
+        <p class="subtle">Be careful: a downward normal has a negative third component. Using the upward normal would give \(-12\).</p>
+      </section>
+
+      <section class="question" aria-labelledby="q3-title">
+        <p class="eyebrow">Question 3 · Circulation</p>
+        <h2 id="q3-title">Why is the circulation zero?</h2>
+        <p>The velocity field is</p>
+        <div class="math">
+          \[
+          \mathbf F=(P,Q,R),
+          \]
+          \[
+          P=x^2-yz,
+          \]
+          \[
+          Q=y^2-xz,
+          \]
+          \[
+          R=z^2-xy.
+          \]
+        </div>
+        <p>Explain why there is no net circulation around the given closed parametrized curve over \(0\le t\le2\pi\).</p>
+        <div class="answer">Final answer: \(\boxed{\displaystyle\oint_\gamma\mathbf F\cdot d\mathbf r=0}\)</div>
+        <h3>Method 1. Find a potential function</h3>
+        <p>Observe that \(\mathbf F=\nabla f\) for the scalar potential</p>
+        <div class="math">
+          \[
+          f(x,y,z)
+          =\frac{x^3}{3}+\frac{y^3}{3}
+          \]
+          \[
+          \qquad+\frac{z^3}{3}-xyz.
+          \]
+        </div>
+        <p>Indeed, its partial derivatives are exactly</p>
+        <div class="math">
+          \[
+          \frac{\partial f}{\partial x}
+          =x^2-yz=P,
+          \]
+          \[
+          \frac{\partial f}{\partial y}
+          =y^2-xz=Q,
+          \]
+          \[
+          \frac{\partial f}{\partial z}
+          =z^2-xy=R.
+          \]
+        </div>
+        <p>Therefore, \(\mathbf F\) is conservative. By the Fundamental Theorem for Line Integrals,</p>
+        <div class="math">
+          \[
+          \int_\gamma \mathbf F\cdot d\mathbf r
+          =f(\gamma(2\pi))-f(\gamma(0)).
+          \]
+        </div>
+        <p>Because \(\gamma\) is closed, the endpoints coincide, making the difference <strong>zero</strong>.</p>
+        <h3>Method 2. Check the curl</h3>
+        <p>Alternatively, all three curl components vanish:</p>
+        <div class="math">
+          \[
+          \begin{aligned}
+          (\nabla\times\mathbf F)_x
+          &=R_y-Q_z\\
+          &=-x-(-x)=0,
+          \end{aligned}
+          \]
+        </div>
+        <div class="math">
+          \[
+          \begin{aligned}
+          (\nabla\times\mathbf F)_y
+          &=P_z-R_x\\
+          &=-y-(-y)=0,
+          \end{aligned}
+          \]
+        </div>
+        <div class="math">
+          \[
+          \begin{aligned}
+          (\nabla\times\mathbf F)_z
+          &=Q_x-P_y\\
+          &=-z-(-z)=0.
+          \end{aligned}
+          \]
+        </div>
+        <p>Thus \(\nabla\times\mathbf F=\mathbf0\), and Stokes' Theorem also gives zero circulation around the closed curve.</p>
+        <p class="subtle">The right side of the photo crops part of the curve's final coordinate. Its exact parametrization is not needed for the conservative-field argument, provided the curve is closed as stated.</p>
       </section>
     </main>
 
